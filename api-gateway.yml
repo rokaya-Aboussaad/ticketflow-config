@@ -12,7 +12,7 @@ spring:
               predicates: [Path=/api/v1/customers/**]
             - id: event-service
               uri: lb://event-service
-              predicates: ["Path=/api/v1/events/**,/api/v1/categories/**"]
+              predicates: ["Path=/api/v1/events/**,/api/v1/categories/**,/api/v1/venues/**"]
             - id: booking-service
               uri: lb://booking-service
               predicates: [Path=/api/v1/bookings/**]
