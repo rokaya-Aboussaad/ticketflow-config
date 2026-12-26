@@ -1,28 +1,30 @@
 spring:
   cloud:
     gateway:
-      discovery:
-        locator:
-          enabled: false
-      routes:
-        - id: customer-service
-          uri: lb://customer-service
-          predicates: [Path=/api/customers/**]
-        - id: event-service
-          uri: lb://event-service
-          predicates: [Path=/api/events/**]
-        - id: booking-service
-          uri: lb://booking-service
-          predicates: [Path=/api/bookings/**]
-        - id: payment-service
-          uri: lb://payment-service
-          predicates: [Path=/api/payments/**]
-        - id: ticket-service
-          uri: lb://ticket-service
-          predicates: [Path=/api/tickets/**]
-        - id: notification-service
-          uri: lb://notification-service
-          predicates: [Path=/api/notifications/**]
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: false
+          routes:
+            - id: customer-service
+              uri: lb://customer-service
+              predicates: [Path=/api/v1/customers/**]
+            - id: event-service
+              uri: lb://event-service
+              predicates: [Path=/api/v1/events/**]
+            - id: booking-service
+              uri: lb://booking-service
+              predicates: [Path=/api/v1/bookings/**]
+            - id: payment-service
+              uri: lb://payment-service
+              predicates: [Path=/api/v1/payments/**]
+            - id: ticket-service
+              uri: lb://ticket-service
+              predicates: [Path=/api/v1/tickets/**]
+            - id: notification-service
+              uri: lb://notification-service
+              predicates: [Path=/api/v1/notifications/**]
 
 eureka:
   client:
